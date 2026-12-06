@@ -1,0 +1,10 @@
+:root{
+    --color-uno: #292B28 ;
+    --color-dos: #89917A ;
+    --color-tres: #B96F52 ;
+    --color-cuatro: #F8F5EF ;
+    --color-cinco: #EDE5D8 ;
+}
+body {
+    font-family: Arial;
+}
