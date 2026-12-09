@@ -1,32 +1,119 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
     <title>María Cuentas Gonzalez - Portfolio</title>
-    <link rel="stylesheet" href="css/style.css"></head>
+    <link rel="stylesheet" href="css/style.css">
+</head>
 <body>
-    <h2 id="h2-1">About</h2>
-    <h2 id="h2-2">Projects</h2>
-    <h2 id="h2-3">Home</h2>
-    <h1 id="h1-1">Maria Cuentas Gonzalez</h1>  
-    <h2 id="h2-4">Architect - Designer - Researcher</h2>
-    <h2 id="h2-5">Research Direction</h2>
-    <h3 id="h3-1">Wants Needs Lines</h3>
-    <h3 id="h3-2">Space Use Longevity</h3>
-    <h3 id="h3-3">Sourcing Usage Ecology</h3>
-    <button id="b1">Human<br>Behavior</button>
-    <button id="b2">Objects</button>
-    <button id="b3">Materials</button>
-    <button id="b4">Interaction</button>
-    <button id="b5">Construction</button>
-    <button id="b6">Adaption</button>
-    <button id="b7">AI</button>
-    <button id="b8">Evolution</button>
-    <h3 id="h3-4">Analitics Data Statistics</h3>
+    <header class="header">
+    <h2 id="h2-1"><a href="IndexAbout.html">About</a></h2>
+
+    <div class="projects-dropdown">
+        <button type="button" id="h2-2" class="projects-trigger" aria-expanded="false" aria-controls="projects-menu">
+            Projects
+        </button>
+        <ul id="projects-menu" class="projects-menu" role="menu">
+            <li role="none"><a role="menuitem" href="IndexLoftTafur.html">Loft Tafur</a></li>
+            <li role="none"><a role="menuitem" href="Indexfurniture-living.html">Furniture for Everyday Living</a></li>
+            <li role="none"><a role="menuitem" href="out-of-my-own-shadow.html">Out of my own Shadow</a></li>
+            <li role="none"><a role="menuitem" href="selected-works.html">Selected Works</a></li>
+        </ul>
+    </div>
+
+    <h2 id="h2-3"><a href="index.html">Home</a></h2>
+</header>
+
+    <section class="presentacion">
+        <h1 id="h1-1">Maria Cuentas Gonzalez</h1>
+
+        <div class="subtitulo-y-foto">
+            <h2 id="h2-4">Architect - Designer - Researcher</h2>
+            <div class="foto1-marco">
+                <a href="IndexAbout.html" class="foto1-enlace" aria-label="Go to About">
+                    <img id="foto1" src="https://i.postimg.cc/FRv2PB33/1.png" alt="Research Directions diagram">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="research-section">
+        <h3 id="h3-research">Research Directions</h3>
+
+        <div class="diagrama-botones">
+            <!-- Fila 1: 3 primeros botones estáticos con su h2 encima -->
+            <div class="fila-superior">
+                <div class="columna-item">
+                    <h2 id="h3-1">Wants Needs Lines</h2>
+                    <button type="button" id="b1" class="btn-diagrama btn-estatico" disabled>Human<br>Behavior</button>
+                </div>
+                <div class="columna-item">
+                    <h2 id="h3-2">Space Use Longevity</h2>
+                    <button type="button" id="b2" class="btn-diagrama btn-estatico" disabled>Objects</button>
+                </div>
+                <div class="columna-item">
+                    <h2 id="h3-3">Sourcing Usage Ecology</h2>
+                    <button type="button" id="b3" class="btn-diagrama btn-estatico" disabled>Materials</button>
+                </div>
+            </div>
+
+            <!-- Fila 2: botones 4 y 5 -->
+            <div class="fila-media">
+                <a id="b4" class="btn-diagrama" href="Indexfurniture-living.html">Interaction</a>
+                <a id="b5" class="btn-diagrama" href="IndexLoftTafur.html">Construction</a>
+            </div>
+
+            <!-- Fila 3: botones 6, 7 (estático) y 8 -->
+            <div class="fila-inferior">
+                <div class="columna-item">
+                    <a id="b6" class="btn-diagrama" href="out-of-my-own-shadow.html">Adaption</a>
+                </div>
+                <div class="columna-item">
+                    <button type="button" id="b7" class="btn-diagrama btn-estatico" disabled>AI</button>
+                    <h3 id="h3-4" class="label-ancho-boton">Analitics Data Statistics</h3>
+                </div>
+                <div class="columna-item">
+                    <a id="b8" class="btn-diagrama" href="IndexLoftTafur.html#bloque-materiales-2">Evolution</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <h2 id="h2-7">Future Direction</h2>
-    <h3 id="h2-5">Responsive objects / Adaptative / Materials</h3>
+    <h3 id="h3-future">→ Responsive objects / Adaptative / Materials</h3>
     <h4 id="text-1">Exploring how can adaptative materials enable the certain of objects that respond to individual human needs?</h4>
     <h3 id="h3-6">From Architecture To Adaptative Materials</h3>
+    <script>
+    (function () {
+        const trigger = document.getElementById("h2-2");
+        const menu = document.getElementById("projects-menu");
+
+        if (!trigger || !menu) return;
+
+        trigger.addEventListener("click", function (event) {
+            event.stopPropagation();
+            const isOpen = menu.classList.toggle("is-open");
+            trigger.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!menu.contains(event.target) && event.target !== trigger) {
+                menu.classList.remove("is-open");
+                trigger.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                menu.classList.remove("is-open");
+                trigger.setAttribute("aria-expanded", "false");
+            }
+        });
+    })();
+    </script>
 </body>
 </html>

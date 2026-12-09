@@ -1,10 +1,359 @@
-:root{
-    --color-uno: #292B28 ;
-    --color-dos: #89917A ;
-    --color-tres: #B96F52 ;
-    --color-cuatro: #F8F5EF ;
-    --color-cinco: #EDE5D8 ;
+:root {
+    --color-gris: #292B28;
+    --color-verde: #89917A;
+    --color-terra: #B96F52;
+    --color-white: #F8F5EF;
+    --color-beige: #EDE5D8;
 }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial;
+    background-color: var(--color-white);
+    color: var(--color-gris);
+    font-family: "Inter", sans-serif;
+}
+
+h1 {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+h2, h3, h4 {
+    font-family: "Inter", sans-serif;
+}
+
+/* Header fijo */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 50px;
+    padding: 20px;
+    background-color: var(--color-white);
+    z-index: 1000;
+}
+
+.header h2 {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.header h2 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.header #h2-1 {
+    color: var(--color-verde);
+}
+
+.header #h2-2 {
+    color: var(--color-verde);
+}
+
+.header #h2-3 {
+    color: var(--color-verde);
+}
+
+/* Presentación e imagen */
+.presentacion {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 0;
+    gap: 10px;
+}
+
+#h1-1 {
+    font-size: 40px;
+    color: var(--color-gris);
+}
+
+.subtitulo-y-foto {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#h2-4 {
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--color-gris);
+}
+
+.foto1-marco {
+    width: 100%;
+    height: 200px;
+    max-height: 200px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.foto1-enlace {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+}
+
+#foto1 {
+    width: 100%;
+    height: 200px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Sección Research Directions */
+.research-section {
+    width: 100%;
+    padding: 0 24px;
+    margin-top: 20px;
+}
+
+#h3-research {
+    margin: 0 0 15px 16px;
+    font-size: 22px;
+    text-align: left;
+    color: var(--color-terra);
+}
+
+.diagrama-botones {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.fila-superior {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    align-items: end;
+}
+
+.fila-media {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+}
+
+.fila-media .btn-diagrama {
+    width: calc((100% - 48px) / 3);
+}
+
+.fila-inferior {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    align-items: start;
+}
+
+.columna-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.columna-item h2 {
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+#h3-1,
+#h3-2,
+#h3-3,
+#h3-4 {
+    color: var(--color-terra);
+}
+
+.btn-diagrama {
+    width: 100%;
+    height: 70px;
+    padding: 10px 14px;
+    background-color: var(--color-beige);
+    color: var(--color-gris);
+    border: 1px solid var(--color-gris);
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.25;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Botones 1, 2, 3 y 7: estáticos sin cambio al pasar el mouse */
+.btn-estatico,
+.btn-estatico:hover {
+    cursor: default;
+}
+
+#b1,
+#b2,
+#b3 {
+    background-color: var(--color-verde);
+    color: var(--color-gris);
+    border-color: var(--color-gris);
+}
+
+#b1:hover,
+#b2:hover,
+#b3:hover {
+    background-color: var(--color-verde);
+    color: var(--color-gris);
+}
+
+#b4,
+#b5,
+#b6,
+#b8 {
+    background-color: var(--color-terra);
+    color: var(--color-gris);
+    border-color: var(--color-gris);
+}
+
+#b4:hover,
+#b5:hover,
+#b6:hover,
+#b8:hover {
+    background-color: color-mix(in srgb, var(--color-terra) 78%, var(--color-white));
+    color: var(--color-gris);
+}
+
+#b7 {
+    background-color: var(--color-beige);
+    color: var(--color-gris);
+    border-color: var(--color-gris);
+}
+
+#b7:hover {
+    background-color: var(--color-beige);
+    color: var(--color-gris);
+}
+
+.label-ancho-boton {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+    word-wrap: break-word;
+}
+
+/* Sección inferior: Future Direction */
+#h2-7 {
+    margin: 0 0 15px 16px;
+    font-size: 22px;
+    text-align: left;
+    color: var(--color-terra);
+}
+
+#h3-future {
+    margin: 0 0 0 36px;
+    font-size: 19px;
+    font-weight: 700;
+    text-align: left;
+    color: var(--color-gris);
+}
+
+#text-1 {
+    margin: 20px auto 0;
+    max-width: 720px;
+    padding: 0 24px;
+    font-size: 16px;
+    font-weight: normal;
+    text-align: center;
+    line-height: 1.5;
+    color: var(--color-gris);
+}
+
+#h3-6 {
+    margin: 20px auto 40px;
+    padding: 0 24px;
+    font-size: 22px;
+    font-weight: 400;
+    text-align: center;
+    color: var(--color-gris);
+}
+/* Contenedor y botón desplegable de Projects */
+.projects-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.projects-trigger {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-verde);
+    cursor: pointer;
+    line-height: normal;
+}
+
+.projects-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 270px;
+    list-style: none;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-gris);
+    padding: 8px 0;
+    z-index: 1100;
+}
+
+.projects-menu.is-open {
+    display: block;
+}
+
+.projects-menu li a {
+    display: block;
+    padding: 10px 18px;
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-gris);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.projects-menu li a:hover {
+    background-color: var(--color-beige);
+    color: var(--color-terra);
 }

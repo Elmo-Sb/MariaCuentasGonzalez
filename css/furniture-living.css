@@ -1,0 +1,274 @@
+:root {
+    --color-gris: #292B28;
+    --color-verde: #89917A;
+    --color-terra: #B96F52;
+    --color-white: #F8F5EF;
+    --color-beige: #EDE5D8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-white);
+    color: var(--color-gris);
+    font-family: "Inter", sans-serif;
+}
+
+/* Header fijo con misma estructura y Furniture For Everyday Living */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 50px;
+    padding: 20px;
+    background-color: var(--color-white);
+    z-index: 1000;
+}
+
+.header h2 {
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.header h2 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.header #h2-1,
+.header #h2-2,
+.header #h2-3 {
+    color: var(--color-verde);
+}
+
+/* Contenedor principal */
+.furniture-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 92px auto 70px;
+    padding: 0 24px;
+}
+
+#titulo-furniture {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-gris);
+    text-align: center;
+}
+
+/* foto19 centrada: 400px ancho x 300px alto, 20px superior e inferior */
+.bloque-foto19 {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+#foto19 {
+    width: 400px;
+    height: 300px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Todos los p en Inter, gris, 16px y justificados */
+p {
+    font-family: "Inter", sans-serif;
+    color: var(--color-gris);
+    text-align: justify;
+}
+
+.texto-16 {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--color-gris);
+    text-align: justify;
+}
+
+/* NEEDS AND WANTS a la izquierda + foto20 y foto21 apiladas a la derecha */
+.fila-needs-media {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.columna-needs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.columna-fotos-derecha {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px; /* 10px hacia abajo entre foto20 y foto21 */
+    margin: 0 20px; /* 20px hacia los otros lados */
+    flex-shrink: 0;
+}
+
+.img-lateral {
+    width: 320px;
+    height: 210px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.texto-general-bloque {
+    margin-top: 20px;
+}
+
+/* 4 piezas: texto a la izquierda + foto22 a foto25 pegada a la izquierda */
+.lista-piezas {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.fila-pieza {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+}
+
+.fila-pieza .img-lateral {
+    order: 1;
+    margin-left: 0;
+    margin-right: 0;
+    flex-shrink: 0;
+}
+
+.fila-pieza .texto-16 {
+    order: 2;
+    flex: 1;
+}
+
+/* SMART LIGHT INTEGRATION */
+.bloque-smart-light {
+    margin-top: 32px;
+}
+
+.fila-smart-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.subtitulo-smart {
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-gris);
+}
+
+.pregunta-smart-terra {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-terra);
+}
+
+/* video2 a la izquierda + texto a su costado derecho + texto debajo */
+.bloque-video-cierre {
+    margin-top: 28px;
+}
+
+.fila-video2-texto {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.video2-caja {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 320px;
+    max-width: 100%;
+    flex-shrink: 0;
+}
+
+#video2 {
+    width: 320px;
+    height: 210px;
+    max-width: 100%;
+    border: none;
+    display: block;
+}
+
+.video2-enlace {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    color: var(--color-verde);
+    text-decoration: none;
+}
+
+.video2-enlace:hover {
+    text-decoration: underline;
+}
+
+.fila-video2-texto .texto-16 {
+    flex: 1;
+}
+
+/* Cierre final tamaño h2, Space Grotesk, terra y centrado */
+.cierre-personalizacion {
+    margin-top: 36px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-terra);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .fila-needs-media,
+    .fila-pieza,
+    .fila-video2-texto {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .columna-fotos-derecha {
+        align-items: center;
+        margin: 10px 0;
+    }
+
+    .fila-pieza .img-lateral {
+        order: 1;
+        width: 100%;
+    }
+
+    .fila-pieza .texto-16 {
+        order: 2;
+    }
+
+    .video2-caja,
+    #video2 {
+        width: 100%;
+    }
+}
