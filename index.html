@@ -11,22 +11,22 @@
 </head>
 <body>
     <header class="header">
-    <h2 id="h2-1"><a href="IndexAbout.html">About</a></h2>
+        <h2 id="h2-1"><a href="IndexAbout.html">About</a></h2>
 
-    <div class="projects-dropdown">
-        <button type="button" id="h2-2" class="projects-trigger" aria-expanded="false" aria-controls="projects-menu">
-            Projects
-        </button>
-        <ul id="projects-menu" class="projects-menu" role="menu">
-            <li role="none"><a role="menuitem" href="IndexLoftTafur.html">Loft Tafur</a></li>
-            <li role="none"><a role="menuitem" href="Indexfurniture-living.html">Furniture for Everyday Living</a></li>
-            <li role="none"><a role="menuitem" href="out-of-my-own-shadow.html">Out of my own Shadow</a></li>
-            <li role="none"><a role="menuitem" href="selected-works.html">Selected Works</a></li>
-        </ul>
-    </div>
+        <div class="projects-dropdown">
+            <button type="button" id="h2-2" class="projects-trigger" aria-expanded="false" aria-controls="projects-menu">
+                Projects
+            </button>
+            <ul id="projects-menu" class="projects-menu" role="menu">
+                <li role="none"><a role="menuitem" href="IndexLoftTafur.html">Loft Tafur</a></li>
+                <li role="none"><a role="menuitem" href="Indexfurniture-living.html">Furniture for Everyday Living</a></li>
+                <li role="none"><a role="menuitem" href="out-of-my-own-shadow.html">Out of my own Shadow</a></li>
+                <li role="none"><a role="menuitem" href="selected-works.html">Selected Works</a></li>
+            </ul>
+        </div>
 
-    <h2 id="h2-3"><a href="index.html">Home</a></h2>
-</header>
+        <h2 id="h2-3"><a href="index.html">Home</a></h2>
+    </header>
 
     <section class="presentacion">
         <h1 id="h1-1">Maria Cuentas Gonzalez</h1>
@@ -45,48 +45,77 @@
         <h3 id="h3-research">Research Directions</h3>
 
         <div class="diagrama-botones">
-            <!-- Fila 1: 3 primeros botones estáticos con su h2 encima -->
-            <div class="fila-superior">
-                <div class="columna-item">
-                    <h2 id="h3-1">Wants Needs Lines</h2>
-                    <button type="button" id="b1" class="btn-diagrama btn-estatico" disabled>Human<br>Behavior</button>
-                </div>
-                <div class="columna-item">
-                    <h2 id="h3-2">Space Use Longevity</h2>
-                    <button type="button" id="b2" class="btn-diagrama btn-estatico" disabled>Objects</button>
-                </div>
-                <div class="columna-item">
-                    <h2 id="h3-3">Sourcing Usage Ecology</h2>
-                    <button type="button" id="b3" class="btn-diagrama btn-estatico" disabled>Materials</button>
-                </div>
+            <!-- Encabezados de las 3 columnas -->
+            <div class="fila-titulos">
+                <h2 id="h3-1">Wants Needs Lines</h2>
+                <h2 id="h3-2">Space Use Longevity</h2>
+                <h2 id="h3-3">Sourcing Usage Ecology</h2>
             </div>
 
-            <!-- Fila 2: botones 4 y 5 -->
-            <div class="fila-media">
-                <a id="b4" class="btn-diagrama" href="Indexfurniture-living.html">Interaction</a>
-                <a id="b5" class="btn-diagrama" href="IndexLoftTafur.html">Construction</a>
-            </div>
+            <!-- Estructura del diagrama con líneas y botones -->
+            <div class="diagrama-grid">
+                <!-- Líneas verticales continuas: b1 -> b6 y b3 -> b8 -->
+                <span class="linea-vertical-izq" aria-hidden="true"></span>
+                <span class="linea-vertical-der" aria-hidden="true"></span>
 
-            <!-- Fila 3: botones 6, 7 (estático) y 8 -->
-            <div class="fila-inferior">
-                <div class="columna-item">
-                    <a id="b6" class="btn-diagrama" href="out-of-my-own-shadow.html">Adaption</a>
+                <!-- Líneas laterales por detrás desde ambas esquinas superiores de b4 (a b1 y b2) y b5 (a b2 y b3) -->
+                <span class="linea-esq-sup-b4-izq" aria-hidden="true"></span>
+                <span class="linea-esq-sup-b4-der" aria-hidden="true"></span>
+                <span class="linea-esq-sup-b5-izq" aria-hidden="true"></span>
+                <span class="linea-esq-sup-b5-der" aria-hidden="true"></span>
+
+                <!-- Fila 1: Botones 1, 2 y 3 -->
+                <button type="button" id="b1" class="btn-diagrama btn-estatico pos-b1" disabled>Human<br>Behavior</button>
+                <button type="button" id="b2" class="btn-diagrama btn-estatico pos-b2" disabled>Objects</button>
+                <button type="button" id="b3" class="btn-diagrama btn-estatico pos-b3" disabled>Materials</button>
+
+                <!-- Fila intermedia: Botones 4 y 5 intersectando 1/3 de altura -->
+                <a id="b4" class="btn-diagrama btn-con-subtexto pos-b4" href="Indexfurniture-living.html">
+                    <span class="btn-titulo">Interaction</span>
+                    <span class="btn-subtexto">How can users actively participate in configuring and transforming objects according to their individual needs?</span>
+                </a>
+                <a id="b5" class="btn-diagrama btn-con-subtexto pos-b5" href="IndexLoftTafur.html">
+                    <span class="btn-titulo">Construction</span>
+                    <span class="btn-subtexto">What material properties and configurations enable objects to change their shape, structure, or functionality in response to different needs?</span>
+                </a>
+
+                <!-- Rectángulo central 30px debajo de b4 y b5 -->
+                <div class="rectangulo-pregunta">
+                    How can adaptive materials enable everyday objects to respond to the different needs and interactions of individuals?
                 </div>
-                <div class="columna-item">
-                    <button type="button" id="b7" class="btn-diagrama btn-estatico" disabled>AI</button>
-                    <h3 id="h3-4" class="label-ancho-boton">Analitics Data Statistics</h3>
-                </div>
-                <div class="columna-item">
-                    <a id="b8" class="btn-diagrama" href="IndexLoftTafur.html#bloque-materiales-2">Evolution</a>
+
+                <!-- Fila inferior: Botones 6, 7 y 8 unidos por líneas horizontales -->
+                <div class="fila-inferior-diagrama">
+                    <span class="linea-horizontal-inferior" aria-hidden="true"></span>
+
+                    <div class="celda-inferior">
+                        <a id="b6" class="btn-diagrama btn-con-subtexto" href="out-of-my-own-shadow.html">
+                            <span class="btn-titulo">Adaptation</span>
+                            <span class="btn-subtexto">How can materials respond to external stimuli or changing conditions to support the adaptability of everyday objects?</span>
+                        </a>
+                    </div>
+
+                    <div class="celda-inferior">
+                        <button type="button" id="b7" class="btn-diagrama btn-estatico" disabled>AI</button>
+                        <h3 id="h3-4" class="label-ancho-boton">Analitics Data Statistics</h3>
+                    </div>
+
+                    <div class="celda-inferior">
+                        <a id="b8" class="btn-diagrama btn-con-subtexto" href="IndexLoftTafur.html#bloque-materiales-2">
+                            <span class="btn-titulo">Evolution</span>
+                            <span class="btn-subtexto">How can manual interaction and autonomous material responses be integrated into a single adaptive system?</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <h2 id="h2-7">Future Direction</h2>
-    <h3 id="h3-future">→ Responsive objects / Adaptative / Materials</h3>
-    <h4 id="text-1">Exploring how can adaptative materials enable the certain of objects that respond to individual human needs?</h4>
-    <h3 id="h3-6">From Architecture To Adaptative Materials</h3>
+    <p id="h3-future">ADAPTATIVE MATERIALS/RESPONSIVE OBJECTS</p>
+    <p id="text-1">Exploring: How can adaptative materials enable the creation of objects that respond to individual human needs?</p>
+    <p id="h3-6">FROM ARCHITECTURE TO ADAPTATIVE MATERIALS</p>
+
     <script>
     (function () {
         const trigger = document.getElementById("h2-2");

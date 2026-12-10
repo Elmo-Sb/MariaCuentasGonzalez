@@ -4,6 +4,11 @@
     --color-terra: #B96F52;
     --color-white: #F8F5EF;
     --color-beige: #EDE5D8;
+    --alto-boton: 70px;
+    --gap-diagrama: 24px;
+    /* Ancho base de una columna original y mitad para cada botón */
+    --ancho-col: calc((100% - (2 * var(--gap-diagrama))) / 3);
+    --ancho-boton: calc(var(--ancho-col) / 2);
 }
 
 * {
@@ -52,16 +57,64 @@ h2, h3, h4 {
     color: inherit;
 }
 
-.header #h2-1 {
-    color: var(--color-verde);
-}
-
-.header #h2-2 {
-    color: var(--color-verde);
-}
-
+.header #h2-1,
+.header #h2-2,
 .header #h2-3 {
     color: var(--color-verde);
+}
+
+/* Contenedor y botón desplegable de Projects */
+.projects-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.projects-trigger {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-verde);
+    cursor: pointer;
+    line-height: normal;
+}
+
+.projects-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 270px;
+    list-style: none;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-gris);
+    padding: 8px 0;
+    z-index: 1100;
+}
+
+.projects-menu.is-open {
+    display: block;
+}
+
+.projects-menu li a {
+    display: block;
+    padding: 10px 18px;
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-gris);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.projects-menu li a:hover {
+    background-color: var(--color-beige);
+    color: var(--color-terra);
 }
 
 /* Presentación e imagen */
@@ -137,69 +190,48 @@ h2, h3, h4 {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 36px;
     margin-top: 20px;
     margin-bottom: 40px;
 }
 
-.fila-superior {
+/* Títulos superiores de las 3 columnas */
+.fila-titulos {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    gap: var(--gap-diagrama);
     width: 100%;
-    align-items: end;
+    margin-bottom: 10px;
 }
 
-.fila-media {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    width: 100%;
-}
-
-.fila-media .btn-diagrama {
-    width: calc((100% - 48px) / 3);
-}
-
-.fila-inferior {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    width: 100%;
-    align-items: start;
-}
-
-.columna-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-}
-
-.columna-item h2 {
+.fila-titulos h2 {
     font-size: 16px;
     font-weight: 600;
     text-align: center;
-    margin-bottom: 10px;
-    width: 100%;
+    color: var(--color-terra);
 }
 
-#h3-1,
-#h3-2,
-#h3-3,
 #h3-4 {
     color: var(--color-terra);
 }
 
-.btn-diagrama {
+/* Contenedor principal del diagrama */
+.diagrama-grid {
+    position: relative;
     width: 100%;
-    height: 70px;
-    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Todos los botones (1 al 8) con exactamente el mismo tamaño */
+.btn-diagrama {
+    width: var(--ancho-boton);
+    height: var(--alto-boton);
+    padding: 4px 5px;
     background-color: var(--color-beige);
     color: var(--color-gris);
     border: 1px solid var(--color-gris);
     font-family: "Inter", sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
@@ -207,11 +239,38 @@ h2, h3, h4 {
     align-items: center;
     justify-content: center;
     text-align: center;
-    line-height: 1.25;
+    line-height: 1.15;
     transition: background-color 0.2s ease, color 0.2s ease;
+    position: relative;
+    z-index: 2;
 }
 
-/* Botones 1, 2, 3 y 7: estáticos sin cambio al pasar el mouse */
+/* Botones 4, 5, 6 y 8 con título y subtexto en Inter gris */
+.btn-con-subtexto {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+}
+
+.btn-titulo {
+    display: block;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--color-gris);
+}
+
+.btn-subtexto {
+    display: block;
+    font-family: "Inter", sans-serif;
+    font-size: 8.6px;
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--color-gris);
+}
+
+/* Botones 1, 2, 3 y 7: estáticos */
 .btn-estatico,
 .btn-estatico:hover {
     cursor: default;
@@ -260,8 +319,130 @@ h2, h3, h4 {
     color: var(--color-gris);
 }
 
-.label-ancho-boton {
+/* Posicionamiento horizontal exacto en la fila superior: b1 (col 1), b2 (col 2), b3 (col 3) */
+.pos-b1 {
+    margin-left: calc(var(--ancho-col) * 0.5 - var(--ancho-boton) / 2);
+}
+
+.pos-b2 {
+    margin-top: calc(var(--alto-boton) * -1);
+    margin-left: calc(var(--ancho-col) + var(--gap-diagrama) + var(--ancho-col) * 0.5 - var(--ancho-boton) / 2);
+}
+
+.pos-b3 {
+    margin-top: calc(var(--alto-boton) * -1);
+    margin-left: calc((var(--ancho-col) + var(--gap-diagrama)) * 2 + var(--ancho-col) * 0.5 - var(--ancho-boton) / 2);
+}
+
+/* Botones 4 y 5: mismo ancho que b1..b3, sobrepuestos 1/3 de altura e intersectando entre columnas */
+.pos-b4 {
+    z-index: 4;
+    margin-top: calc(var(--alto-boton) / -3);
+    margin-left: calc(var(--ancho-col) + var(--gap-diagrama) / 2 - var(--ancho-boton) / 2);
+}
+
+.pos-b5 {
+    z-index: 4;
+    margin-top: calc(var(--alto-boton) * -1);
+    margin-left: calc((var(--ancho-col) * 2) + (var(--gap-diagrama) * 1.5) - var(--ancho-boton) / 2);
+}
+
+/* Líneas laterales desde ambas esquinas superiores de b4 (hacia b1 y b2) y b5 (hacia b2 y b3), por detrás */
+.linea-esq-sup-b4-izq,
+.linea-esq-sup-b4-der,
+.linea-esq-sup-b5-izq,
+.linea-esq-sup-b5-der {
+    position: absolute;
+    top: calc(var(--alto-boton) * 2 / 3);
+    height: 1px;
+    background-color: var(--color-gris);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Esquina superior izquierda de b4 -> lado derecho de b1 */
+.linea-esq-sup-b4-izq {
+    left: calc(var(--ancho-col) * 0.5 + var(--ancho-boton) * 0.5);
+    width: calc(var(--ancho-col) + var(--gap-diagrama) * 0.5 - var(--ancho-boton));
+}
+
+/* Esquina superior derecha de b4 -> lado izquierdo de b2 */
+.linea-esq-sup-b4-der {
+    left: calc(var(--ancho-col) + var(--gap-diagrama) * 0.5 + var(--ancho-boton) * 0.5);
+    width: calc(var(--ancho-col) + var(--gap-diagrama) * 0.5 - var(--ancho-boton));
+}
+
+/* Esquina superior izquierda de b5 -> lado derecho de b2 */
+.linea-esq-sup-b5-izq {
+    left: calc(var(--ancho-col) + var(--gap-diagrama) + var(--ancho-col) * 0.5 + var(--ancho-boton) * 0.5);
+    width: calc(var(--ancho-col) + var(--gap-diagrama) * 0.5 - var(--ancho-boton));
+}
+
+/* Esquina superior derecha de b5 -> lado izquierdo de b3 */
+.linea-esq-sup-b5-der {
+    left: calc(var(--ancho-col) * 2 + var(--gap-diagrama) * 1.5 + var(--ancho-boton) * 0.5);
+    width: calc(var(--ancho-col) + var(--gap-diagrama) * 0.5 - var(--ancho-boton));
+}
+
+/* Rectángulo central: 30px debajo de b4/b5, ancho = 2/3 del botón original, misma altura */
+.rectangulo-pregunta {
+    width: calc(var(--ancho-col) * 2 / 3);
+    min-height: var(--alto-boton);
+    margin: 30px auto 34px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-gris);
+    background-color: var(--color-white);
+    color: var(--color-gris);
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Fila inferior: b6, b7 y b8 alineados con b1, b2 y b3 y del mismo tamaño que los demás botones */
+.fila-inferior-diagrama {
+    position: relative;
     width: 100%;
+    min-height: calc(var(--alto-boton) + 42px);
+}
+
+.celda-inferior {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+}
+
+.celda-inferior:nth-child(2) {
+    left: calc(var(--ancho-col) * 0.5 - var(--ancho-boton) / 2);
+    width: var(--ancho-boton);
+}
+
+.celda-inferior:nth-child(3) {
+    left: calc(var(--ancho-col) + var(--gap-diagrama) + var(--ancho-col) * 0.5 - var(--ancho-boton) / 2);
+    width: var(--ancho-boton);
+}
+
+.celda-inferior:nth-child(4) {
+    left: calc((var(--ancho-col) + var(--gap-diagrama)) * 2 + var(--ancho-col) * 0.5 - var(--ancho-boton) / 2);
+    width: var(--ancho-boton);
+}
+
+.celda-inferior .btn-diagrama {
+    width: 100%;
+    height: var(--alto-boton);
+}
+
+.label-ancho-boton {
+    width: 220px;
     margin-top: 10px;
     font-size: 15px;
     font-weight: 500;
@@ -269,10 +450,45 @@ h2, h3, h4 {
     word-wrap: break-word;
 }
 
+/* Líneas conectoras exactas entre centros de botones */
+/* Vertical izquierda: centro de b1 hasta centro de b6 */
+.linea-vertical-izq {
+    position: absolute;
+    top: calc(var(--alto-boton) / 2);
+    bottom: calc(var(--alto-boton) / 2 + 42px);
+    left: calc(var(--ancho-col) * 0.5);
+    width: 1px;
+    background-color: var(--color-gris);
+    z-index: 1;
+}
+
+/* Vertical derecha: centro de b3 hasta centro de b8 */
+.linea-vertical-der {
+    position: absolute;
+    top: calc(var(--alto-boton) / 2);
+    bottom: calc(var(--alto-boton) / 2 + 42px);
+    left: calc((var(--ancho-col) + var(--gap-diagrama)) * 2 + var(--ancho-col) * 0.5);
+    width: 1px;
+    background-color: var(--color-gris);
+    z-index: 1;
+}
+
+/* Horizontal inferior: conecta centro de b6 -> centro de b7 -> centro de b8 */
+.linea-horizontal-inferior {
+    position: absolute;
+    top: calc(var(--alto-boton) / 2);
+    left: calc(var(--ancho-col) * 0.5);
+    right: calc(var(--ancho-col) * 0.5);
+    height: 1px;
+    background-color: var(--color-gris);
+    z-index: 1;
+}
+
 /* Sección inferior: Future Direction */
 #h2-7 {
     margin: 0 0 15px 16px;
     font-size: 22px;
+    font-weight: 700;
     text-align: left;
     color: var(--color-terra);
 }
@@ -286,12 +502,13 @@ h2, h3, h4 {
 }
 
 #text-1 {
-    margin: 20px auto 0;
-    max-width: 720px;
-    padding: 0 24px;
+    margin: 20px 24px 0 36px;
+    max-width: none;
+    width: auto;
+    padding: 0;
     font-size: 16px;
     font-weight: normal;
-    text-align: center;
+    text-align: justify;
     line-height: 1.5;
     color: var(--color-gris);
 }
@@ -299,61 +516,8 @@ h2, h3, h4 {
 #h3-6 {
     margin: 20px auto 40px;
     padding: 0 24px;
-    font-size: 22px;
-    font-weight: 400;
+    font-size: 18px;
+    font-weight: 700;
     text-align: center;
     color: var(--color-gris);
-}
-/* Contenedor y botón desplegable de Projects */
-.projects-dropdown {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.projects-trigger {
-    background: none;
-    border: none;
-    padding: 0;
-    font-family: "Inter", sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--color-verde);
-    cursor: pointer;
-    line-height: normal;
-}
-
-.projects-menu {
-    display: none;
-    position: absolute;
-    top: calc(100% + 14px);
-    left: 50%;
-    transform: translateX(-50%);
-    min-width: 270px;
-    list-style: none;
-    background-color: var(--color-white);
-    border: 1px solid var(--color-gris);
-    padding: 8px 0;
-    z-index: 1100;
-}
-
-.projects-menu.is-open {
-    display: block;
-}
-
-.projects-menu li a {
-    display: block;
-    padding: 10px 18px;
-    font-family: "Inter", sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--color-gris);
-    text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.projects-menu li a:hover {
-    background-color: var(--color-beige);
-    color: var(--color-terra);
 }
