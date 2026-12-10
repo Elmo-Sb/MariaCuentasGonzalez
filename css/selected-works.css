@@ -54,7 +54,7 @@ body {
 /* Contenedor principal */
 .works-container {
     width: 100%;
-    max-width: 1320px;
+    max-width: 1420px;
     margin: 92px auto 70px;
     padding: 0 24px;
 }
@@ -70,35 +70,36 @@ body {
     margin-bottom: 32px;
 }
 
-/* Cuadrícula de 2 filas y 3 columnas, cada tarjeta acotada a 400px */
+/* Cuadrícula de 2 filas y 3 columnas */
 .galeria-works {
     display: grid;
-    grid-template-columns: repeat(3, 400px);
+    grid-template-columns: repeat(3, minmax(0, 440px));
     justify-content: center;
     column-gap: 32px;
     row-gap: 36px;
 }
 
 .work-card {
-    width: 400px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 440px;
     display: flex;
     flex-direction: column;
 }
 
 .img-400x300 {
-    width: 400px;
-    height: 300px;
-    max-width: 100%;
-    object-fit: cover;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
     object-position: center;
     display: block;
 }
 
-/* Texto de 18px, Inter, gris, justificado y sin exceder el ancho de la imagen */
+/* Texto de 18px, Inter, gris, justificado y sin exceder el ancho de la tarjeta */
 .work-texto {
     width: 100%;
-    max-width: 400px;
+    max-width: 440px;
     margin-top: 14px;
     font-family: "Inter", sans-serif;
     font-size: 18px;
@@ -109,14 +110,14 @@ body {
 }
 
 /* Responsivo para pantallas medianas y móviles */
-@media (max-width: 1320px) {
+@media (max-width: 1120px) {
     .galeria-works {
-        grid-template-columns: repeat(2, 400px);
+        grid-template-columns: repeat(2, minmax(0, 440px));
     }
 }
 
-@media (max-width: 880px) {
+@media (max-width: 720px) {
     .galeria-works {
-        grid-template-columns: minmax(0, 400px);
+        grid-template-columns: minmax(0, 440px);
     }
 }

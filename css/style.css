@@ -151,24 +151,31 @@ h2, h3, h4 {
 
 .foto1-marco {
     width: 100%;
-    height: 200px;
-    max-height: 200px;
+    max-width: 920px;
+    max-height: 360px;
     margin-top: 20px;
-    overflow: hidden;
+    padding: 0 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .foto1-enlace {
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 100%;
     height: 100%;
     text-decoration: none;
 }
 
 #foto1 {
-    width: 100%;
-    height: 200px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 360px;
     display: block;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
 }
 
