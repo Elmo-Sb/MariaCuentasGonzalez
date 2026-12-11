@@ -211,13 +211,14 @@ h2, h3, h4 {
 }
 
 .fila-titulos h2 {
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 600;
     text-align: center;
     color: var(--color-terra);
 }
 
 #h3-4 {
+    font-size: 13px;
     color: var(--color-terra);
 }
 
@@ -238,7 +239,7 @@ h2, h3, h4 {
     color: var(--color-gris);
     border: 1px solid var(--color-gris);
     font-family: "Inter", sans-serif;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
@@ -262,7 +263,7 @@ h2, h3, h4 {
 .btn-titulo {
     display: block;
     font-family: "Inter", sans-serif;
-    font-size: 12px;
+    font-size: 18px;
     font-weight: 700;
     line-height: 1.05;
     color: var(--color-gris);
